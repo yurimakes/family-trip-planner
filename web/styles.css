@@ -32,3 +32,4 @@ body{background:radial-gradient(ellipse at 85% 0,#e4edff,transparent 48%),#f7f9f
 @media(max-width:600px){.ticket-cover{height:210px}.photo-map{aspect-ratio:320/460}}
 /* Keep photo pins clear of the stop card on narrow phones. */
 .photo-map{min-height:360px}.map-photo-pin{width:15%;height:auto;aspect-ratio:1;max-width:47px}.map-pin-3{top:63.95%}.map-pin-4{top:67.44%}.map-pin-5{top:72.09%}.photo-map .stop-photo{width:36px;height:40px}.photo-map .map-stop{gap:7px}
+.photo-map{width:100%;min-width:0}
