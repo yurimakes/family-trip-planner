@@ -70,6 +70,7 @@ def check_site(output):
     for reference in references:
         if reference.startswith(("https://", "http://")):
             continue
+        reference = reference.split("?", 1)[0]
         if reference.startswith("/"):
             raise ValueError(f"Asset must support repository subpaths: {reference}")
         target = (output / reference).resolve()
