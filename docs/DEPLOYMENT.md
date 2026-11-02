@@ -50,7 +50,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\publish_demo.ps1 -
 
 공개 주소는 `https://yurimakes.github.io/family-trip-planner/`이다. 주소나 도메인 설정이 바뀌면 실제 배포 결과의 URL을 다시 확인한다.
 
-이후 main 변경을 자동 배포하려면 저장소 **Settings → Secrets and variables → Actions → Variables**에서 `PUBLIC_DEMO_ENABLED`를 `true`로 설정한다. 설정 전에는 PR·main 자동 검증만 실행하며 게시 작업을 건너뛴다. PR과 main 이외의 브랜치는 게시하지 않는다. 최초 배포 전에는 자동 게시를 기본으로 켜지 않는다.
+기존 공개 데모의 디자인 변경 반영을 위해 main push 시 검증 성공 후 GitHub Pages를 자동 배포한다. 수동 workflow_dispatch도 지원하며 PR과 main 이외의 브랜치는 게시하지 않는다.
 
 ## 자동 검증과 제한
 

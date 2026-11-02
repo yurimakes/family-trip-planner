@@ -13,6 +13,10 @@ test('six-stage UI renders, consent gates confirmation, changes preserve one ver
   const change = target => listeners.get('change')({target:{dataset:{},...target}});
   assert.match(element('parent-screen').innerHTML,/이런 곳은/);
   assert.match(element('child-screen').innerHTML,/class="appbar child-nav"/);
+  assert.match(element('child-screen').innerHTML,/가족 프로필 만들기/);
+  change({id:'family-name',value:'파란 가족'});
+  await click({action:'onboarding-next'});
+  assert.doesNotMatch(element('child-screen').innerHTML,/class="onboarding"/);
   await click({action:'category',category:'rest'});
   assert.match(element('child-screen').innerHTML,/data-id="tea"/);
   assert.doesNotMatch(element('child-screen').innerHTML,/data-id="rice"/);
@@ -29,6 +33,10 @@ test('six-stage UI renders, consent gates confirmation, changes preserve one ver
   await click({action:'finalize'});
   assert.match(element('child-screen').innerHTML,/일정 v1/);
   assert.match(element('parent-screen').innerHTML,/일정 v1/);
+  assert.match(element('child-screen').innerHTML,/class="trip-ticket"/);
+  assert.match(element('child-screen').innerHTML,/class="journey-map"/);
+  await click({action:'map-focus',index:'1'});
+  assert.match(element('child-screen').innerHTML,/class="map-stop-number">2/);
   assert.match(element('child-screen').innerHTML,/class="appbrand">같이온/);
   assert.doesNotMatch(element('child-screen').innerHTML,/class="appbar child-nav"/);
   await click({action:'rest'});
