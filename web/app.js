@@ -77,7 +77,7 @@ function tripTicket(p) {
 }
 function tripMap(p) {
   const selected = Math.min(s.mapFocus,p.rows.length-1);
-  const positions = [[68,87],[228,132],[116,230],[246,305],[78,345],[190,385]];
+  const positions = [[68,87],[228,132],[116,230],[246,275],[78,290],[190,310]];
   const path = p.rows.map((r,i) => positions[i % positions.length].join(',')).join(' ');
   const row = p.rows[selected];
   return `<section class="journey-map" aria-label="여행 일정 지도">
