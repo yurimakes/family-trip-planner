@@ -10,7 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ENTRY_FILES = ("index.html", "app.js", "planner.js", "icons.js", "styles.css", "catalog.json")
 REQUIRED_ASSETS = ("assets/logo.svg", "assets/fonts/SUIT-Variable.woff2", "assets/fonts/OFL.txt",
-                   "assets/design/design-01.png", "assets/design/design-02.png", "assets/design/design-03.png")
+                   "assets/design/design-01.png", "assets/design/design-02.png", "assets/design/design-03.png",
+                   "assets/flight-photo.png", "assets/place-photos.png", "assets/family-watercolor.png")
 AUTO_MODE = '<meta id="runtime-config" name="family-trip-mode" content="auto">'
 STATIC_MODE = '<meta id="runtime-config" name="family-trip-mode" content="static">'
 

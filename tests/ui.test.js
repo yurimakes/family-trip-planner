@@ -35,8 +35,12 @@ test('six-stage UI renders, consent gates confirmation, changes preserve one ver
   assert.match(element('parent-screen').innerHTML,/일정 v1/);
   assert.match(element('child-screen').innerHTML,/class="trip-ticket"/);
   assert.match(element('child-screen').innerHTML,/class="journey-map"/);
+  assert.match(element('child-screen').innerHTML,/assets\/flight-photo.png/);
+  assert.match(element('child-screen').innerHTML,/https:\/\/tile.openstreetmap.org\//);
+  assert.match(element('child-screen').innerHTML,/1. 전통시장 골목 일정 보기/);
   await click({action:'map-focus',index:'1'});
   assert.match(element('child-screen').innerHTML,/class="map-stop-number">2/);
+  assert.match(element('parent-screen').innerHTML,/STOP 02 · 식사/);
   assert.match(element('child-screen').innerHTML,/class="appbrand">같이온/);
   assert.doesNotMatch(element('child-screen').innerHTML,/class="appbar child-nav"/);
   await click({action:'rest'});
