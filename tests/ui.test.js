@@ -41,7 +41,7 @@ test('six-stage UI renders, consent gates confirmation, changes preserve one ver
   await click({action:'map-focus',index:'1'});
   assert.match(element('child-screen').innerHTML,/class="map-stop-number">2/);
   assert.match(element('parent-screen').innerHTML,/STOP 02 · 식사/);
-  assert.match(element('child-screen').innerHTML,/class="appbrand">같이온/);
+  assert.match(element('child-screen').innerHTML,/class="appbrand">엄빠픽/);
   assert.doesNotMatch(element('child-screen').innerHTML,/class="appbar child-nav"/);
   await click({action:'rest'});
   change({id:'completed-count',value:'2'});
@@ -61,7 +61,15 @@ test('six-stage UI renders, consent gates confirmation, changes preserve one ver
   await click({action:'style',style:'pixel'});
   await click({action:'generate'});
   assert.match(element('child-screen').innerHTML,/data-style="pixel" class="chosen"/);
+  assert.match(element('parent-screen').innerHTML,/assets\/design\/family-pixel-art\.png/);
+  assert.match(element('parent-screen').innerHTML,/업로드한 사진의 AI 변환 결과가 아닙니다/);
+
+  await click({action:'style',style:'basic'});
+  await click({action:'generate'});
   assert.match(element('parent-screen').innerHTML,/기본 캐릭터/);
+
+  await click({action:'style',style:'pixel'});
+  await click({action:'generate'});
   change({id:'caption',value:'<script>alert(1)</script>'});
   await click({action:'generate'});
   assert.match(element('parent-screen').innerHTML,/&lt;script&gt;/);

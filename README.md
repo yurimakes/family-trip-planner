@@ -1,10 +1,10 @@
-# 같이온 · Family Trip Planner
+# 엄빠픽 · Family Trip Planner
 
 **자녀가 준비하고, 부모님이 고르는 가족 여행 설계 도우미**
 
-부모님과의 여행을 준비할 때 “어디든 괜찮아”라는 답만으로는 원하는 경험을 알기 어렵다. 같이온은 자녀가 추린 후보에서 부모님이 간단히 선택하고, **그 경험을 남기면서 걷는 방식과 일정을 조정**하는 서비스이다.
+부모님과의 여행을 준비할 때 “어디든 괜찮아”라는 답만으로는 원하는 경험을 알기 어렵다. 엄빠픽은 자녀가 추린 후보에서 부모님이 간단히 선택하고, **그 경험을 남기면서 걷는 방식과 일정을 조정**하는 서비스이다.
 
-**[같이온 웹 데모 체험하기 →](https://yurimakes.github.io/family-trip-planner/)** · 설치 없이 브라우저에서 열 수 있다.
+**[엄빠픽 웹 데모 체험하기 →](https://yurimakes.github.io/family-trip-planner/)** · 설치 없이 브라우저에서 열 수 있다.
 
 ## 관련 개발 경험
 
@@ -31,37 +31,32 @@ python -m backend.server
 
 Windows에서 로그인된 GitHub CLI가 있다면 `scripts/publish_demo.ps1 -Wait`으로 Pages 설정·배포·실제 URL 접속 확인을 진행할 수 있다. 배포 대상은 앱 설치 없이 링크로 여는 웹 데모이다.
 
-## 확정 앱 디자인
+## 엄빠픽 사용 흐름
 
-초록색을 중심으로 후보 준비·사진 선택, 대안 비교·변경 확인, 여행 소개·추억 카드의 세 가지 장면을 구성했다. 앱 화면에도 큰 사진 카드, O/X 선택, 나란한 일정 비교, 변경 요약과 소개·추억 카드 구성을 반영했다.
-
-아래 이미지는 **확정 UI 디자인 예시**이다. 이미지 안의 장소 수·거리·날짜·확인 표시·AI 이미지는 화면 설계용이며 실제 시설 검증이나 API 연동 결과를 의미하지 않는다. 실행 코드에서는 가상 데이터의 계산값과 현재 구현 상태를 표시한다.
-
-*이미지를 클릭하면 원본 크기로 확인할 수 있다.*
-
-### 후보 준비 · 부모님 사진 선택
+**괜찮아~보다 좋아!를 위해** — 부모님이 직접 선택한 경험을 중심으로 가족 여행을 함께 준비한다.
 
 <p align="center">
-  <a href="web/assets/design/design-01.png">
-    <img src="web/assets/design/design-01.png" alt="후보 준비와 부모님 사진 선택" width="480">
-  </a>
+  <img src="web/assets/design/family-flow.png" alt="후보 공유, 부모님 선택, 일정 비교, 가족 기록의 네 단계 디자인" width="920">
 </p>
 
-### 두 가지 대안 비교 · 남은 일정 변경 확인
+| 단계 | 서비스 목표 |
+| --- | --- |
+| 01. 링크 보내기 | 가족 취향에 맞는 후보를 추려 부모님에게 공유 |
+| 02. 부모님 답하기 | 사진과 이동 정보를 보고 직접 선택 |
+| 03. 일정 받기 | 예상 보행 거리와 휴식 조건을 비교하고 가족이 확정 |
+| 04. 함께 기록하기 | 여행 경로를 확인하고 가족 여행 카드를 저장·공유 |
+
+### 가족 여행 카드
 
 <p align="center">
-  <a href="web/assets/design/design-02.png">
-    <img src="web/assets/design/design-02.png" alt="일정 대안 비교와 변경 확인" width="480">
-  </a>
+  <img src="web/assets/design/family-card-preview.png" alt="애니메이션 스타일 가족 여행 카드 디자인 예시" width="310">
 </p>
 
-### 여행 소개 · 가족 추억 카드
+위 화면은 최신 **UI 디자인 예시**이다. 도쿄 일정, 걸음 수, 스탬프, 대기 감소 시간은 시안에 표시된 예시이며 실측 또는 서비스 성과가 아니다. 실행 데모는 기존 가상 데이터와 계산 결과를 사용한다. 별도 기기 초대 링크, 실시간 대기 정보와 근거리 대체 식당 추천, 생성형 AI 사진 변환은 연동되지 않았다.
 
-<p align="center">
-  <a href="web/assets/design/design-03.png">
-    <img src="web/assets/design/design-03.png" alt="여행 소개와 가족 추억 카드" width="480">
-  </a>
-</p>
+### 여행 중 일정 조정
+
+여행 중 변수가 발생하면 기존 방문 구간과 예약을 보존하고 남은 보행 조건을 다시 검사한다. 대기 상황에 따라 주변 식당을 제안하는 기능은 향후 실제 위치·대기 데이터 연동이 필요한 설계 범위이다.
 
 ## 사용 흐름
 
@@ -76,7 +71,7 @@ Windows에서 로그인된 GitHub CLI가 있다면 `scripts/publish_demo.ps1 -Wa
 
 | 기능 | 현재 상태 |
 | --- | --- |
-| 자녀·부모님 모바일 화면, 6단계 이동 | 확정 초록색 디자인 반영. 같은 탭에서 상태 공유. 작은 화면에서 역할 전환 |
+| 자녀·부모님 모바일 화면, 6단계 이동 | 모바일 UI 및 가족 카드 디자인 반영. 같은 탭에서 상태 공유. 작은 화면에서 역할 전환 |
 | 부모님별 선택·필수 경험·입력 출처 | 구현. 미응답·건너뛰기를 동의로 처리하지 않음 |
 | 보행 범위·연속 보행·계단·운영시간·식사·예약·예산 검사 | Python 구현. 정적 체험용 JavaScript에도 같은 규칙 적용 |
 | 일정 비교와 가족 확인 후 확정 | 구현. 확인할 조건이 있으면 확정 차단 |
@@ -122,7 +117,9 @@ Windows에서 로그인된 GitHub CLI가 있다면 `scripts/publish_demo.ps1 -Wa
 
 ## 검증 현황
 
-최신 [GitHub Actions 검사](https://github.com/yurimakes/family-trip-planner/actions/runs/38335110122)에서 **Windows·Linux 각각 Python 43개와 JavaScript 5개 모두 통과**했다. 선택형 FastAPI 검사도 포함하며 건너뛴 테스트는 없다. 공개 파일 51개 검사에서 발견 사항 0건, 공개 데모 19개 파일 빌드도 두 환경에서 통과했다. Windows PowerShell 게시 스크립트의 응답 대체 검사 8개도 통과했다.
+아래는 기존 버전의 검증 기록이다. 이번 UI 변경의 테스트와 배포 결과는 별도로 확인해야 한다.
+
+이전 [GitHub Actions 검사](https://github.com/yurimakes/family-trip-planner/actions/runs/38335110122)에서 **Windows·Linux 각각 Python 43개와 JavaScript 5개 모두 통과**했다. 선택형 FastAPI 검사도 포함하며 건너뛴 테스트는 없다. 공개 파일 51개 검사에서 발견 사항 0건, 공개 데모 19개 파일 빌드도 두 환경에서 통과했다. Windows PowerShell 게시 스크립트의 응답 대체 검사 8개도 통과했다.
 
 Windows 브라우저에서 두 화면의 일정 v1, 헤더, 남은 일정 수정안, 인쇄용 안내 표시, 선택한 이미지의 카드 반영과 900×1120 PNG 저장을 확인했다. 사진 이용 동의 해제 시 이미지 삭제는 사용자 확인을 마쳤다. 실제 모바일 화면·Web Share 실행은 아직 확인하지 않았다. 상세 범위는 [검증 기록](docs/VALIDATION.md)에 정리했다.
 
@@ -134,4 +131,4 @@ Windows 브라우저에서 두 화면의 일정 v1, 헤더, 남은 일정 수정
 
 ## 디자인 자산
 
-확정 UI PNG 3장과 앱의 사진 영역은 디자인 예시로 사용한다. 실제 장소의 접근성이나 관련 인물·작품의 관계를 사진만으로 확인하지 않는다. 앱 글꼴은 [SUIT](https://github.com/sun-typeface/SUIT)를 로컬 파일로 포함하며, [SIL Open Font License](web/assets/fonts/OFL.txt)를 함께 제공한다.
+최신 UI 이미지와 기존 디자인 자산은 디자인 예시로 사용한다. 실제 장소의 접근성이나 관련 인물·작품의 관계를 사진만으로 확인하지 않는다. 앱 글꼴은 [SUIT](https://github.com/sun-typeface/SUIT)를 로컬 파일로 포함하며, [SIL Open Font License](web/assets/fonts/OFL.txt)를 함께 제공한다.
